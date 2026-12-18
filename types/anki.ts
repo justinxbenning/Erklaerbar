@@ -19,7 +19,6 @@ export interface Card {
   keywords: string[];
   sourceName?: string;
   sourceExcerpt?: string;
-  // SM-2 Spaced-Repetition-Felder
   easeFactor: number;
   intervalDays: number;
   repetitions: number;
@@ -40,15 +39,19 @@ export interface ExtractedCardDraft {
 
 export interface EvaluationResult {
   score: number;
+  understood: boolean;
+  verdict: string;
+  feedback: string;
   matchedKeywords: string[];
   missingKeywords: string[];
-  hasExample: boolean;
-  hasReasoning: boolean;
+  misconceptions: string[];
+  followUpQuestion: string;
   wordCount: number;
   suggestedRating: ReviewRating;
+  mode: "ai" | "local";
 }
 
 export interface DailyActivity {
-  date: string; // YYYY-MM-DD
+  date: string;
   reviews: number;
 }

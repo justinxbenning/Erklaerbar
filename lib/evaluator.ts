@@ -89,13 +89,23 @@ export function evaluateCardExplanation(
     suggestedRating = "hard";
   }
 
+  const understood = score >= 60;
+
   return {
     score,
+    understood,
+    verdict: understood
+      ? "Verstanden (lokaler Check)"
+      : "Noch Lücken vorhanden (lokaler Check)",
+    feedback: understood
+      ? "Die wichtigsten Kernbegriffe sind abgedeckt. Hinterlege einen GEMINI_API_KEY für eine tiefere KI-Fehleranalyse."
+      : "Es fehlen noch zentrale Begriffe aus der Musterlösung. Vergleiche deine Antwort unten und versuche es erneut.",
     matchedKeywords,
     missingKeywords,
-    hasExample,
-    hasReasoning,
+    misconceptions: [],
+    followUpQuestion: `Kannst du „${card.topic}“ noch an einem konkreten Praxisbeispiel aus dem Alltag erklären?`,
     wordCount,
     suggestedRating,
+    mode: "local",
   };
 }
